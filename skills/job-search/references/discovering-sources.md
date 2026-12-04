@@ -1,5 +1,7 @@
 # Discovering sources
 
+Read this in full before any source work: finding, requesting or saving a source, including one you already know. `SKILL.md` step 3 says when, and has you save the time of the read as `discoveryGuideReadAt`.
+
 Builds and extends the source list (`openaidom/job-search/sources`). `SKILL.md` defines the list, source health and the ledger; this file is the method for finding new sources. Coverage by large general boards varies by country and field. Check where this kind of job is actually advertised: national and sector boards, agencies and staffing firms, local employers, public employment services, public-sector and NGO portals, and employer career pages.
 
 Inputs, from the profile and preferences: the countries where the user can work, languages, field, titles (including adjacent ones) and workplace preference. Assume none of them. If one is missing, ask once, or work from what is known and record the gap.
@@ -14,7 +16,7 @@ The table in `finding-and-validating-listings.md` lists board feeds for common a
 
 ## 2. Vet each candidate
 
-Make a few requests, sequentially and politely. A source is added as `unknown` and becomes `active` only when all of these hold. Otherwise mark it `rejected` with the first failed check as its reason code, and go on to the next candidate. Save listings seen while vetting as `unchecked`.
+Make a few requests, sequentially and politely. Write each request's ledger entry as `planned` before you make it, and update it after (the request rule of `SKILL.md` step 4). A source is added as `unknown` and becomes `active` only when all of these hold. Otherwise mark it `rejected` with the first failed check as its reason code, and go on to the next candidate. Save listings seen while vetting as `unchecked`.
 
 1. Terms and `robots.txt` do not forbid automated reading of listings (`forbidden`). Check this before requesting any listing.
 2. Listings are public without sign-in (`login_wall`).
