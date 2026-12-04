@@ -20,7 +20,7 @@ folder,favorite,type,name,notes,fields,login_uri,login_username,login_password,l
 
 3. Analyse the input text to identify secret/credential info which will be used to populate all subsequent rows in the CSV output, in line with the above headings.
 4. Each extracted row should correspond to a single secret or credential set (e.g. username and password).
-5. Extract each identified secret/credential from the input text and add it to the CSV, respecting the COLUMN DEFINITIONS below and guided by the subsequent EXAMPLES. Needs: Column definitions; Examples.
+5. Extract each identified secret/credential from the input text and add it to the CSV, respecting the COLUMN DEFINITIONS below and guided by the subsequent EXAMPLES. Needs: Column definitions; Examples; Handling sensitive input.
 6. Deliver the finished CSV to the user: message it back or write it to a file. Needs: Capabilities you may need; Handling sensitive input.
 
 ## Capabilities you may need

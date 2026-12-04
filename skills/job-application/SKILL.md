@@ -1,6 +1,6 @@
 ---
 name: job-application
-description: "Prepare, submit and track job applications from the candidate's CV and chosen vacancies, one at a time or in batches, asking for approval before submitting and following up afterwards. Use when the user wants to apply for jobs; finding jobs is the job-search skill."
+description: Prepare, submit and track job applications from the candidate's CV and chosen vacancies, one at a time or in batches, asking for approval before submitting and following up afterwards. Use when the user wants to apply for jobs; finding jobs is the job-search skill.
 argument-hint: Job URL, job ID, or instructions such as apply to my top 5 jobs
 metadata:
   requires: web-automation, web-research, filesystem, durable-storage, task-continuity, messaging
@@ -75,7 +75,7 @@ For every suitable opportunity:
 
 Do not submit at this stage.
 
-Needs: `references/preparing-applications.md`; Guides: Candidate profile, Permissions and submission.
+Needs: the file `references/preparing-applications.md` of this skill (in an agent workspace: `.agents/skills/job-application/references/preparing-applications.md`); Guides: Candidate profile, Permissions and submission.
 
 ### 5. Obtain approval
 
@@ -121,7 +121,7 @@ Ask the user for information or approval whenever required.
 
 Do not fabricate employer responses or assume that an application has been reviewed.
 
-Needs: `references/follow-up-and-reports.md`.
+Needs: the file `references/follow-up-and-reports.md` of this skill (in an agent workspace: `.agents/skills/job-application/references/follow-up-and-reports.md`); Guides: Permissions and submission.
 
 ### 8. Report and finalise
 
@@ -133,7 +133,7 @@ For an ongoing assignment, schedule follow-ups and status checks according to th
 
 When the user requests termination, stop further automated work and produce a final report.
 
-Needs: `references/follow-up-and-reports.md`; Guides: Persistent records.
+Needs: the file `references/follow-up-and-reports.md` of this skill (in an agent workspace: `.agents/skills/job-application/references/follow-up-and-reports.md`); Guides: Persistent records.
 
 ### 9. Status line
 
@@ -227,6 +227,9 @@ Never:
 - Pay application fees without explicit approval.
 - Invent answers or supporting documents.
 - Share sensitive personal information beyond what is necessary and authorised.
+- Guess answers to legally significant declarations.
+- Fabricate salary history, work authorisation, availability, qualifications or other personal details.
+- Send follow-up messages or contact employers without approval.
 
 If a website requires an action outside available permissions, stop that part and send a message to the user explaining what the user needs to do.
 

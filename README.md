@@ -22,11 +22,11 @@ npx skills add openaidom/skills --skill lost-or-stolen-item-finder
 
 | Skill | What it does |
 |-------|--------------|
-| [lost-or-stolen-item-finder](skills/lost-or-stolen-item-finder/SKILL.md) | Locate a lost or stolen item listed for resale on second-hand marketplaces, maintaining a ranked leaderboard of candidates across sessions. |
-| [flight-deal-monitoring](skills/flight-deal-monitoring/SKILL.md) | Continuously search, compare, and monitor flight prices, alerting on fare drops and recommending when to book. |
-| [job-search](skills/job-search/SKILL.md) | Continuously discover, validate, rank and track job opportunities from your CV, including sources in your own country and field, and deliver cumulative reports. |
-| [job-application](skills/job-application/SKILL.md) | Prepare, submit and track job applications from your CV and chosen vacancies, asking for your approval before submitting. |
-| [raw-text-to-bitwarden-csv-converter](skills/raw-text-to-bitwarden-csv-converter/SKILL.md) | Convert raw text containing credentials into the CSV format required for importing into Bitwarden. |
+| [lost-or-stolen-item-finder](skills/lost-or-stolen-item-finder/SKILL.md) | Locate a lost or stolen personal item that may be listed for resale on second-hand marketplaces, over many runs, keeping a ranked leaderboard of candidate listings for a person to check against the real item. Use when someone wants to search resale marketplaces for a specific missing item. |
+| [flight-deal-monitoring](skills/flight-deal-monitoring/SKILL.md) | Continuously search, compare and monitor flight prices for one trip across metasearch engines and airlines, find the lowest total cost, and alert on fare drops with a book-or-wait recommendation. Use for sustained fare tracking, not a one-time search. |
+| [job-search](skills/job-search/SKILL.md) | Continuously find, check, rank and track job openings that fit the user's CV, including sources in the user's own country and field, and send cumulative reports. Use for a search that runs for days or weeks, not for a one-time lookup. |
+| [job-application](skills/job-application/SKILL.md) | Prepare, submit and track job applications from the candidate's CV and chosen vacancies, one at a time or in batches, asking for approval before submitting and following up afterwards. Use when the user wants to apply for jobs; finding jobs is the job-search skill. |
+| [raw-text-to-bitwarden-csv-converter](skills/raw-text-to-bitwarden-csv-converter/SKILL.md) | Convert raw text containing credentials and secrets (logins, cards, secure notes, identities) into the CSV format that Bitwarden imports. Use when someone has unstructured notes and wants a Bitwarden-ready import file. |
 
 ## Writing skills
 
