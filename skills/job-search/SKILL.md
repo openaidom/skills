@@ -14,13 +14,19 @@ Use for sustained opportunity discovery over a period, not a one-time search. Th
 
 Do the steps in order. Steps 1 and 7 apply to every run; the others apply when their condition holds. A step is done when you have done what it says, not when an earlier run did it. When you plan the work as units (tasks), put the step and the file to read in the unit's title, for example "Discover sources: read references/discovering-sources.md, then vet and save the source list", so a later run knows what to read.
 
+Two rules hold in every step:
+
+- **Read before you act.** Your first tool calls in a run are the reads of step 1. Do not decide that nothing is due, and do not end the run, before you have made them.
+- **Record before you request.** Before every web search, page read, feed or API call and `robots.txt` read, save its ledger entry as `planned`, in a call of its own, and make the request only after that save has finished (step 4, the request rule). A listing validation is not in the ledger: it goes on the job record.
+
 ### 1. Load saved state - at the start of every run
 
 Do this first in every run, before any request to a website, a search or an API, including a run woken by a reminder and a run that finds nothing due.
 
 1. Read the task list and the continuity index.
 2. Read these records. A record that does not exist yet is not an error: it means that part is not done. `openaidom/job-search/assignment-state`, `openaidom/job-search/preferences`, `openaidom/job-search/jobs/summary`, `openaidom/job-search/sources`, `openaidom/job-search/search-ledger` and `openaidom/job-search/search-strategies`. Read `openaidom/job-search/candidate-profile` when the run needs it. List your saved records first when that saves reading ones that are not there.
-3. Take the unfinished work from what you read, not from memory: pending units, due searches, due retries and `planned` ledger entries left by an earlier run (see Ledger).
+3. Read them from storage, with the tools that read saved records, even when your prompt or earlier messages already show them: a copy you can see may be cut off or out of date.
+4. Decide what is due from what you read (pending units, next due times, the ledger, reminders), not from the clock or from the time of the next reminder: a run woken on schedule may still have due work. Take the unfinished work from the records, not from memory: pending units, due searches, due retries and `planned` ledger entries left by an earlier run (see Ledger).
 
 Needs: Guides, Records.
 
@@ -45,7 +51,12 @@ Needs: `references/discovering-sources.md`; Guides: Profile, Sources, Ledger.
 
 1. Before searching, read `references/finding-and-validating-listings.md` (next to this file; in an agent workspace, `.agents/skills/job-search/references/finding-and-validating-listings.md`), in every run that searches. It covers finding employer listings, checking whether a listing is still open (with feed and check addresses for common ATS platforms), and eligibility.
 2. Plan the frontier from the saved records, in this order: `unchecked` listings and `unverified` ones due again (a batch of about 10 per pass); searches with a saved cursor; due retries; due incremental searches of sources that yielded listings; other `active` sources not requested within 24 hours; `degraded` or `blocked` sources whose next eligible time has passed; then query combinations that are untried or due again, for the search types due by their saved due times (incremental, expanded, coverage/strategy review).
-3. **Request rule: for every request to a source, a query or a result page, do these three things in this order.** (a) Save its ledger entry with status `planned` (kind and target, filters, planned time). (b) Only then make the request. (c) Update the same entry with the outcome (status, reason code, counts, cursor, times) and update the source's health and yield. An entry saved after the request does not count, and neither does one saved together with the entries of several requests after the first of them was made. The rule has no exception: it covers the first request to a source, a request made only to vet a source, and a request that looks minor. Apply the Polite website access guide to every external request.
+3. **Request rule: for every web search, page read, feed or API call and `robots.txt` read (a source, a query or a result page), do these three things in this order, each in its own call.**
+   1. Save its ledger entry with status `planned`: its `id`, `kind`, `target` (the query text or the address), `filters` and the planned time. Example: `{"id":"q003","kind":"query","target":"<the search text>","status":"planned","plannedAt":"<UTC time>"}`.
+   2. Only when that save has finished, make the request. Never make it in the same batch of calls as the save.
+   3. Update the same entry with the outcome (status `done` or `failed`, reason code, counts, cursor, times), and update the source's health and yield.
+
+   An entry saved after the request does not count, even if it says `planned`, and neither does one saved together with the entries of several requests after the first of them was made. The rule has no exception: it covers the first request of a run, a search made to find sources, an aggregator or board page, a request made only to vet a source, and a request that looks minor. Apply the Polite website access guide to every external request.
 4. Work through the frontier one entry at a time. Fetch results; save new listings as `unchecked`, and the cursor, before moving to the next page. Update the ledger entry and the source's health and yield with the outcome, including why when it found nothing.
 5. Listings are validated only through the frontier: one attempt per listing per pass, covering existence/open status, original/direct URLs, workplace/eligibility and compensation; deduplicate by employer/title/location/URLs. After an attempt, record the result, the listing's status and its next validation time (see Records). Mark a listing `excluded` only when the fetched data states a restriction the user cannot meet (eligibility) or a stated requirement it fails; ranking criteria rank listings, they do not exclude them. A failed or inconclusive validation, or a host that blocks it, is recorded with its reason and does not stop the sweep. Preserve unchanged duplicates without counting new discoveries. Save each validation attempt as soon as it is made, with what still has to be checked for that listing, and save a conclusion before you start another long read, so a run that is cut off does not lose it.
 6. Only after validation has been attempted, evaluate new/materially changed records, explaining uncertainty; preserve historical statuses. Save job records, `openaidom/job-search/jobs/summary`, rankings, evidence, ledger, source health and statistics as you go. Save the next due time of each search type after it is done.
