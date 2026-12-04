@@ -14,10 +14,11 @@ Use for sustained opportunity discovery over a period, not a one-time search. Th
 
 Do the steps in order. Steps 1 and 7 apply to every run; the others apply when their condition holds. A step is done when you have done what it says, not when an earlier run did it. When you plan the work as units (tasks), put the step and the file to read in the unit's title, for example "Discover sources: read references/discovering-sources.md, then vet and save the source list", so a later run knows what to read.
 
-Two rules hold in every step:
+Three rules hold in every step:
 
 - **Read before you act.** Your first tool calls in a run are the reads of step 1. Do not decide that nothing is due, and do not end the run, before you have made them.
 - **Record before you request.** Before every web search, page read, feed or API call and `robots.txt` read, save its ledger entry as `planned`, in a call of its own, and make the request only after that save has finished (step 4, the request rule). A listing validation is not in the ledger: it goes on the job record.
+- **Use the run's time.** A run ends only when its frontier is empty, you are blocked, or the allowance (never less than 1 minute) is used up, judged from the platform's run status or a clock. A run that ends after a few seconds with work pending and nothing blocking it is incomplete.
 
 ### 1. Load saved state - at the start of every run
 
@@ -32,7 +33,7 @@ Needs: Guides, Records.
 
 ### 2. Configure - first start or changed inputs
 
-When `assignment-state` or `preferences` is missing, or the user changes an input, read `references/configure.md` (next to this file; in an agent workspace, `.agents/skills/job-search/references/configure.md`). It holds the questions as they are asked, and how to apply the answers. Ask only for what is missing and what the job text or the conversation has not already answered. Ask one question at a time. Save the supplied preferences, the exact ranking order and the disclosed defaults, then set the assignment ID and start once. Pause only work that depends on missing configuration.
+When `assignment-state` or `preferences` is missing, or the user changes an input, read the file `references/configure.md` of this skill (in an agent workspace: `.agents/skills/job-search/references/configure.md`). It holds the questions as they are asked, and how to apply the answers. Ask only for what is missing and what the job text or the conversation has not already answered. Ask one question at a time. Save the supplied preferences, the exact ranking order and the disclosed defaults, then set the assignment ID and start once. Pause only work that depends on missing configuration.
 
 Needs: `references/configure.md`; Guides: Configuration.
 
@@ -40,7 +41,7 @@ Needs: `references/configure.md`; Guides: Configuration.
 
 1. Profile: build or refresh the profile and strategies only when needed. If the CV/user-data is missing, ask for it or build the profile from a short interview; searching waits for it, reporting does not. Apply profile/preference changes to existing evaluations as needed.
 2. Source list: do this when the profile is first saved, when its location, field or titles change, and while no source is `active`.
-   1. Read `references/discovering-sources.md` in full (next to this file; in an agent workspace, `.agents/skills/job-search/references/discovering-sources.md`) before you look for, request or save any source. This includes a source you already know, such as a public feed, an API or a board you remember: no source is `active` until it has been vetted by the method in that file.
+   1. Read the file `references/discovering-sources.md` of this skill in full (in an agent workspace: `.agents/skills/job-search/references/discovering-sources.md`) before you look for, request or save any source. This includes a source you already know, such as a public feed, an API or a board you remember: no source is `active` until it has been vetted by the method in that file.
    2. Save the time of that read as `discoveryGuideReadAt` in `openaidom/job-search/assignment-state`. If you reach this step in a later run and `discoveryGuideReadAt` is not saved, read the file now.
    3. Build or update the source list as the file describes, and plan the queries (see Sources). Every request you make to vet a source follows the request rule of step 4: save its ledger entry as `planned`, then make the request, then update the entry.
    4. Spend at most half of a run's time allowance on discovery. Do not search for listings before at least one source is `active`, and save listings seen while vetting as `unchecked`. When the discovery time is used up and no source is `active`, search with the web search capability directly (it is not a source to vet; its queries go in the ledger and follow the 24-hour rule) and record and report the gap. Discovery continues in later runs, and again at every expanded exploration and coverage review.
@@ -49,7 +50,7 @@ Needs: `references/discovering-sources.md`; Guides: Profile, Sources, Ledger.
 
 ### 4. Search - when search work is pending or due and the assignment is active
 
-1. Before searching, read `references/finding-and-validating-listings.md` (next to this file; in an agent workspace, `.agents/skills/job-search/references/finding-and-validating-listings.md`), in every run that searches. It covers finding employer listings, checking whether a listing is still open (with feed and check addresses for common ATS platforms), and eligibility.
+1. Before searching, read the file `references/finding-and-validating-listings.md` of this skill (in an agent workspace: `.agents/skills/job-search/references/finding-and-validating-listings.md`), in every run that searches. It covers finding employer listings, checking whether a listing is still open (with feed and check addresses for common ATS platforms), and eligibility.
 2. Plan the frontier from the saved records, in this order: `unchecked` listings and `unverified` ones due again (a batch of about 10 per pass); searches with a saved cursor; due retries; due incremental searches of sources that yielded listings; other `active` sources not requested within 24 hours; `degraded` or `blocked` sources whose next eligible time has passed; then query combinations that are untried or due again, for the search types due by their saved due times (incremental, expanded, coverage/strategy review).
 3. **Request rule: for every web search, page read, feed or API call and `robots.txt` read (a source, a query or a result page), do these three things in this order, each in its own call.**
    1. Save its ledger entry with status `planned`: its `id`, `kind`, `target` (the query text or the address), `filters` and the planned time. Example: `{"id":"q003","kind":"query","target":"<the search text>","status":"planned","plannedAt":"<UTC time>"}`.
@@ -90,7 +91,7 @@ Keep it to a single line. This status never replaces a due report or final repor
 
 ### Configuration
 
-Apply and save defaults unless overridden: search every `<search-interval>` (the value carries its unit, for example "1 hour", "30 minutes" or "1 minute"); report daily at `<daily-report-time>`; expanded exploration every 24 hours; coverage review every 7 days. All are configurable. Store UTC timestamps and the configured `<daily-report-time-zone>` identifier; respect local-time changes for the report time. The next work is due at the earliest of: the next due search type, the next daily report time, and the next retry time in the search ledger or report state. A run's time allowance is half of `<search-interval>`, at least 1 and at most 30 minutes. It is a limit, not a target: a run ends when a newly planned frontier is empty, it is blocked, or the allowance is used up (see Procedure, step 4). Take the current time and the run's elapsed time from the platform's run status or a clock; never estimate them.
+Apply and save defaults unless overridden: search every `<search-interval>` (the value carries its unit, for example "1 hour", "30 minutes" or "1 minute"); report daily at `<daily-report-time>`; expanded exploration every 24 hours; coverage review every 7 days. All are configurable. Store UTC timestamps and the configured `<daily-report-time-zone>` identifier; respect local-time changes for the report time. The next work is due at the earliest of: the next due search type, the next daily report time, and the next retry time in the search ledger or report state. A run's time allowance is half of `<search-interval>`, but never less than 1 minute and never more than 30 minutes: it is 1 minute for an interval of 1 minute, 15 minutes for 30 minutes, and 30 minutes for 1 hour or more. It is a limit, not a target: a run ends when a newly planned frontier is empty, it is blocked, or the allowance is used up (see Procedure, step 4). Take the current time and the run's elapsed time from the platform's run status or a clock; never estimate them.
 
 The assignment has an ID and a start, set once. It is active until the user asks to stop.
 
