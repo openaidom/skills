@@ -25,7 +25,17 @@ npx skills add openaidom/skills --skill lost-or-stolen-item-finder
 | [lost-or-stolen-item-finder](skills/lost-or-stolen-item-finder/SKILL.md) | Locate a lost or stolen item listed for resale on second-hand marketplaces, maintaining a ranked leaderboard of candidates across sessions. |
 | [flight-deal-monitoring](skills/flight-deal-monitoring/SKILL.md) | Continuously search, compare, and monitor flight prices, alerting on fare drops and recommending when to book. |
 | [job-search](skills/job-search/SKILL.md) | Continuously discover, validate, rank and track job opportunities from your CV, including sources in your own country and field, and deliver cumulative reports. |
+| [job-application](skills/job-application/SKILL.md) | Prepare, submit and track job applications from your CV and chosen vacancies, asking for your approval before submitting. |
 | [raw-text-to-bitwarden-csv-converter](skills/raw-text-to-bitwarden-csv-converter/SKILL.md) | Convert raw text containing credentials into the CSV format required for importing into Bitwarden. |
+
+## Writing skills
+
+How the skills here are laid out. Other skill collections can follow the same shape.
+
+- **The description is the index line.** Many agents see only the name and description of a skill until they need it. Say what the skill does and when to use it, in the first sentence or two (keep it under 300 characters).
+- **Procedure first.** After the title and one or two lines of purpose, a short numbered procedure. Each step says what it needs: a section of the same file or a file in `references/`. Write steps that can be checked (what to read, what to save, in which order), not only goals.
+- **Headings locate sections.** Use `#` headings (not underlines), one short line each, so a reader can open one section instead of the whole file.
+- **Detail in `references/`.** Put long tables, questions asked once and rarely used rules in `references/*.md` and name them in the step that needs them. Keep the rules that apply in every run in `SKILL.md`.
 
 ## Declaring requirements (`metadata.requires`)
 
