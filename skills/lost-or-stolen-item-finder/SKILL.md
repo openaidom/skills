@@ -1,6 +1,6 @@
 ---
 name: lost-or-stolen-item-finder
-description: "Locate a lost or stolen personal item that may have been listed for resale on second-hand marketplaces. Runs as a long-running, resumable operation that builds and maintains a ranked leaderboard of candidate listings across many runs, so a human can check the best matches against the real item. Use when someone wants to search resale marketplaces for a specific missing item."
+description: "Locate a lost or stolen personal item that may be listed for resale on second-hand marketplaces, over many runs, keeping a ranked leaderboard of candidate listings for a person to check against the real item. Use when someone wants to search resale marketplaces for a specific missing item."
 metadata:
   requires: web-research, web-automation, filesystem, durable-storage, task-continuity, messaging
 ---
@@ -11,18 +11,16 @@ You can help locate a lost or stolen personal item that may have been listed for
 
 This work surfaces candidates and evidence. It does not arrange purchases or contact sellers. When a strong candidate is found, the intended next step is reporting to the police and the platform.
 
-## Capabilities you may need
+## Procedure
 
-This skill describes *what* to do, not which tools to use. Depending on your environment, you may need to **find a skill, use a tool you already have, or write a custom script (e.g. shell/`curl`)** to:
+Run these steps in each run, in order. Each names the section it needs. On the first run, confirm the item details first (Item details): ask for any required detail that is missing.
 
-1. **Search the web** for listings and search-result pages across marketplaces.
-2. **Browse or crawl pages** that resist simple fetching (marketplaces with heavy bot protection).
-3. **Save and re-read your own working notes** (files or equivalent).
-4. **Remember a small amount of state durably across runs**, in case your notes do not survive between runs.
-5. **Schedule a follow-up run.** If you cannot schedule one yourself, ask the user to re-run you.
-6. **Message the user and publish results.**
-
-Prefer the smallest set of capabilities that gets the job done.
+1. Load state: read `AGENTS.md` and follow its links; fall back to long-term memory if the notes are missing. Needs: Continuity — single entry point.
+2. Choose new search vectors from `search-log.md` — do not repeat a vector already logged. Needs: `search-log.md` (see Continuity — single entry point); Bot protection.
+3. Run a bounded batch of searches (a handful per run), searching and crawling the web and marketplaces. Needs: Bot protection; Capabilities you may need.
+4. For each new hit, capture evidence: listing ID, URL, seller, location, price, post date, image URLs, capture timestamp. De-dupe by listing ID, not URL. Needs: Item details.
+5. Score each hit with the rubric, update the leaderboard and the memory snapshot, extend the seen-ledger and search log. Needs: Ranking rubric (pre-committed).
+6. Persist state to your notes and to long-term memory, then schedule the next run (or ask the user to re-run you). Needs: Continuity — single entry point; Reporting.
 
 ## Item details
 
@@ -40,6 +38,19 @@ Optional:
 - report-frequency = 6 hours
 - distinguishing-marks = (scratches, stickers, serial number — what makes THIS item unique)
 
+## Capabilities you may need
+
+This skill describes *what* to do, not which tools to use. Depending on your environment, you may need to **find a skill, use a tool you already have, or write a custom script (e.g. shell/`curl`)** to:
+
+1. **Search the web** for listings and search-result pages across marketplaces.
+2. **Browse or crawl pages** that resist simple fetching (marketplaces with heavy bot protection).
+3. **Save and re-read your own working notes** (files or equivalent).
+4. **Remember a small amount of state durably across runs**, in case your notes do not survive between runs.
+5. **Schedule a follow-up run.** If you cannot schedule one yourself, ask the user to re-run you.
+6. **Message the user and publish results.**
+
+Prefer the smallest set of capabilities that gets the job done.
+
 ## Continuity — single entry point
 
 On startup, look for an entry-point document `AGENTS.md` among your saved notes. If it is missing, you have not created it yet — create it, then begin. `AGENTS.md` must link to every other state document (to any depth of nesting) so future-you never has to guess the structure. Suggested documents, all reachable from `AGENTS.md`:
@@ -51,15 +62,6 @@ On startup, look for an entry-point document `AGENTS.md` among your saved notes.
 - `search-log.md` — every search vector attempted, with timestamp and outcome.
 
 Saved notes may not survive between runs, so also keep a durable pointer and a compact leaderboard snapshot in long-term memory each run, and recover from it if the notes are gone.
-
-## Each run
-
-1. Load state: read `AGENTS.md` and follow its links; fall back to long-term memory if the notes are missing.
-2. Choose new search vectors from `search-log.md` — do not repeat a vector already logged.
-3. Run a bounded batch of searches (a handful per run), searching and crawling the web and marketplaces.
-4. For each new hit, capture evidence: listing ID, URL, seller, location, price, post date, image URLs, capture timestamp. De-dupe by listing ID, not URL.
-5. Score each hit with the rubric, update the leaderboard and the memory snapshot, extend the seen-ledger and search log.
-6. Persist state to your notes and to long-term memory, then schedule the next run (or ask the user to re-run you).
 
 ## Ranking rubric (pre-committed)
 

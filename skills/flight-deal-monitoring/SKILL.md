@@ -1,6 +1,6 @@
 ---
 name: flight-deal-monitoring
-description: "Continuously search, compare, analyze, and monitor flight prices across metasearch engines and airlines. Identify the lowest total travel cost while balancing convenience, travel time, and baggage requirements, and alert the user to fare drops and deals."
+description: "Continuously search, compare and monitor flight prices for one trip across metasearch engines and airlines, find the lowest total cost, and alert on fare drops with a book-or-wait recommendation. Use for sustained fare tracking, not a one-time search."
 argument-hint: "2 adults, 2 teenagers from New York to London, depart 3 March and return 12 March"
 metadata:
   requires: web-research, filesystem, durable-storage, task-continuity, messaging
@@ -13,6 +13,20 @@ This is a long-running operation: you scan in bounded batches ("runs"), and each
 ## When to use
 
 Automated, comprehensive and sustained airfare tracking, monitoring and booking recommendations for a trip, not one time searches.
+
+## Procedure
+
+Each run resumes from the state saved by the previous one. Do the steps in order; each names the section it needs.
+
+1. Load the saved state: the trip details, the historical records, the last report and when the next scan and summary are due. If a required travel detail is missing, ask the user for it and wait. Needs: Travel details; Historical data.
+2. Scan the market, once every `search-interval`. Needs: Data sources; Monitoring.
+3. Work out the true total cost of each option and rank them. Needs: Fare calculation; Itinerary quality.
+4. Analyse the cycle and classify the trend. Needs: Required analysis.
+5. Save what you observed to the historical records. Needs: Historical data.
+6. Send an immediate alert when one of its conditions holds, and a summary report every `report-frequency`, ending with one recommendation. Needs: Alerts; Summary report contents; Booking recommendation.
+7. Schedule the next scan and the next summary (or ask the user to re-run you). Needs: Capabilities you may need.
+
+Continue until the user stops the task (see Success criteria).
 
 ## Capabilities you may need
 

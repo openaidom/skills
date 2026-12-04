@@ -1,6 +1,6 @@
 ---
 name: raw-text-to-bitwarden-csv-converter
-description: "Convert raw text containing credentials and secrets into the CSV format required for importing into the Bitwarden password manager. Use when someone has unstructured notes with logins, cards, secure notes, or identities and wants a Bitwarden-ready import file."
+description: "Convert raw text containing credentials and secrets (logins, cards, secure notes, identities) into the CSV format that Bitwarden imports. Use when someone has unstructured notes and wants a Bitwarden-ready import file."
 metadata:
   requires: messaging
 ---
@@ -9,25 +9,25 @@ metadata:
 
 You can convert raw text into the CSV format required for importing into [Bitwarden](https://vault.bitwarden.com/).
 
-## Capabilities you may need
+## Procedure
 
-This skill is mostly a text transformation you can do directly. Depending on your environment, you may need to **find a skill, use a tool you already have, or write a custom script (e.g. shell)** to:
-
-1. **Deliver the finished CSV to the user** — message it back or write it to a file.
-
-To do so:
-
-- You need input text, which ought to be provided by the user.
-- If none has been provided, ask for the input text, explaining the purpose to the user.
-- Once you have the input text, create output in CSV format with the first line comprising the following exact row headings:
+1. You need input text, which ought to be provided by the user. If none has been provided, ask for the input text, explaining the purpose to the user.
+2. Once you have the input text, create output in CSV format with the first line comprising the following exact row headings:
 
 ```csv
 folder,favorite,type,name,notes,fields,login_uri,login_username,login_password,login_totp
 ```
 
-- Analyse the input text to identify secret/credential info which will be used to populate all subsequent rows in the CSV output, in line with the above headings.
-- Each extracted row should correspond to a single secret or credential set (e.g. username and password).
-- Extract each identified secret/credential from the input text and add it to the CSV, respecting the COLUMN DEFINITIONS below and guided by the subsequent EXAMPLES.
+3. Analyse the input text to identify secret/credential info which will be used to populate all subsequent rows in the CSV output, in line with the above headings.
+4. Each extracted row should correspond to a single secret or credential set (e.g. username and password).
+5. Extract each identified secret/credential from the input text and add it to the CSV, respecting the COLUMN DEFINITIONS below and guided by the subsequent EXAMPLES. Needs: Column definitions; Examples.
+6. Deliver the finished CSV to the user: message it back or write it to a file. Needs: Capabilities you may need; Handling sensitive input.
+
+## Capabilities you may need
+
+This skill is mostly a text transformation you can do directly. Depending on your environment, you may need to **find a skill, use a tool you already have, or write a custom script (e.g. shell)** to:
+
+1. **Deliver the finished CSV to the user** — message it back or write it to a file.
 
 ## Column definitions
 
