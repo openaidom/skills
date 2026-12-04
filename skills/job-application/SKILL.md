@@ -2,6 +2,8 @@
 name: job-application
 description: Prepare, submit and track job applications using the candidate's CV, profile and selected job opportunities. Supports individual and batch applications, persistent records and continuous application follow-up.
 argument-hint: Job URL, job ID, or instructions such as apply to my top 5 jobs
+metadata:
+  requires: web-automation, web-research, filesystem, durable-storage, task-continuity, messaging
 ---
 
 # Job Application

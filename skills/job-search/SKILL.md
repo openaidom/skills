@@ -2,6 +2,8 @@
 name: job-search
 description: "Continuously discover, validate, rank and track job opportunities from the user's CV/user-data, and deliver cumulative reports."
 argument-hint: "Preferences e.g: Remote, English language, 1k USD/month minimum"
+metadata:
+  requires: task-continuity, filesystem, web-research, messaging, durable-storage
 ---
 
 # Continuous Job Search

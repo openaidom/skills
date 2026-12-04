@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Every skill declares what it needs from its host in `metadata.requires` (comma-separated, platform-neutral words), so a platform that understands them can supply the missing capabilities. The README lists the words. The prose in each skill is unchanged.
+  - job-search: `task-continuity, filesystem, web-research, messaging, durable-storage`
+  - job-application: `web-automation, web-research, filesystem, durable-storage, task-continuity, messaging`
+  - flight-deal-monitoring: `web-research, filesystem, durable-storage, task-continuity, messaging`
+  - lost-or-stolen-item-finder: `web-research, web-automation, filesystem, durable-storage, task-continuity, messaging`
+  - raw-text-to-bitwarden-csv-converter: `messaging`
 - job-search
 
 - Initial set of agent skills, authored in capability language (portable across agents):

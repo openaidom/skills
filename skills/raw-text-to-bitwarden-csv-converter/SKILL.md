@@ -1,6 +1,8 @@
 ---
 name: raw-text-to-bitwarden-csv-converter
 description: "Convert raw text containing credentials and secrets into the CSV format required for importing into the Bitwarden password manager. Use when someone has unstructured notes with logins, cards, secure notes, or identities and wants a Bitwarden-ready import file."
+metadata:
+  requires: messaging
 ---
 
 # Raw Text to Bitwarden CSV Converter
